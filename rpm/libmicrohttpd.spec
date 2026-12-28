@@ -9,7 +9,7 @@ License: GNU LGPL v2.1
 Group: Development/Libraries
 URL: https://www.gnu.org/software/libmicrohttpd/
 
-Source: http://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-%{version}.tar.gz
+Source: %{name}-%{version}.tar.gz
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 
 BuildRequires: gcc-c++ libtool texinfo
