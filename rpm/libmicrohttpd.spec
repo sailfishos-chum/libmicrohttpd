@@ -3,13 +3,15 @@ Name: libmicrohttpd
 %define keepstatic 1
 
 Summary: library for adding an HTTP server as part of another application
-Version: 0.9.77
+Version: 1.0.11
 Release: 1%{?dist}
-License: GNU LGPL v2.1
+License: LGPLv2+
 Group: Development/Libraries
 URL: https://www.gnu.org/software/libmicrohttpd/
 
 Source: %{name}-%{version}.tar.gz
+# The 1.0.11 tag still reports 1.0.10 in the public version macro.
+Patch0: fix-version-macro.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 
 BuildRequires: gcc-c++ libtool texinfo
@@ -24,7 +26,7 @@ Custom:
   Repo: https://github.com/sailfishos-chum/libmicrohttpd
 
 %package devel
-Summary: libmicrohttpd development headers and static library
+Summary: Libmicrohttpd development headers and static library
 Group: Development/Libraries
 # fedora guidelines for static-only devel package:
 Provides: %{name}-static
@@ -43,6 +45,7 @@ Custom:
 %prep
 
 %setup -q -n %{name}-%{version}/libmicrohttpd
+%patch0 -p1
 
 %build 
 
@@ -67,6 +70,7 @@ CXXFLAGS="$CXXFLAGS -fPIC"
 #%%{_libdir}/libmicrohttpd.so*
 
 %files devel
+%license COPYING
 %{_includedir}/microhttpd.h
 %{_libdir}/libmicrohttpd.a
 %{_libdir}/pkgconfig/libmicrohttpd.pc
